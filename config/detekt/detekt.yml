@@ -1,0 +1,27 @@
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - "Composable"
+  MatchingDeclarationName:
+    active: false
+
+complexity:
+  LongMethod:
+    ignoreAnnotated:
+      - "Composable"
+  LongParameterList:
+    ignoreAnnotated:
+      - "Composable"
+  CyclomaticComplexMethod:
+    ignoreAnnotated:
+      - "Composable"
+
+style:
+  MagicNumber:
+    # Compose layout dimensions are declarative; extracting every dp value
+    # into a constant hurts readability more than it helps.
+    active: false
+  MaxLineLength:
+    maxLineLength: 160
+  MayBeConst:
+    active: false

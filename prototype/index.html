@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-glass="33" data-motion="balanced" data-font="100" data-device="phone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoursePilot · M1 原型</title>
+<link rel="stylesheet" href="app.css?v=5">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5H9v5H4z"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></symbol>
+    <symbol id="i-location" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 2.5 2.5L16 9"/></symbol>
+    <symbol id="i-contacts" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/></symbol>
+    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H10l-4.5 4v-4A3.5 3.5 0 0 1 4 12.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" style="fill:currentColor;stroke:none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1" style="fill:currentColor;stroke:none"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" style="fill:currentColor;stroke:none"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19z"/><path d="M12 9v5M12 17.2v.3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="4"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7 10 4h4l1.5 3"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11m0-5.5a1.5 1.5 0 0 1 3 0V11m0-4.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6 7s-6-3-6-7v-2a1.5 1.5 0 0 1 3 0"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9.5 5 7 7-7 7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5"/><path d="M4 19.5h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 13.5l5-5 5 5"/><path d="M4 4.5h16"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4.5h6V7M7 7l1 13h8l1-13"/></symbol>
+    <symbol id="i-wifioff" viewBox="0 0 24 24"><path d="M3 8.5C8 4.5 16 4.5 21 8.5M6.5 12.5c3-2.2 8-2.2 11 0M9.5 16c1.4-1 3.6-1 5 0"/><path d="M4 20 20 4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3"/><path d="M8 10V8a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/><path d="M4 12h16"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <aside class="devtools">
+    <h2>原型控制台</h2>
+    <p class="hint">M1 基线 · Miuix 0.9.4 视觉近似。切换设备、玻璃、底栏与状态检查降级表现。</p>
+
+    <div class="dt-group">
+      <label>设备宽度</label>
+      <div class="seg" data-k="device">
+        <button data-v="phone">360dp</button>
+        <button data-v="wide">412dp</button>
+        <button data-v="tablet">840dp 平板</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>明暗</label>
+      <div class="seg" data-k="theme">
+        <button data-v="light">亮色</button>
+        <button data-v="dark">暗色</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>玻璃等级</label>
+      <div class="seg" data-k="glass">
+        <button data-v="33">33+ 模糊</button>
+        <button data-v="32">32 采样</button>
+        <button data-v="29">29–31 着色</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>动效</label>
+      <div class="seg" data-k="motion">
+        <button data-v="rich">丰富</button>
+        <button data-v="balanced">均衡</button>
+        <button data-v="light">轻量</button>
+        <button data-v="off">关闭</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>字体</label>
+      <div class="seg" data-k="font">
+        <button data-v="100">100%</button>
+        <button data-v="200">200%</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>底栏样式</label>
+      <div class="seg" data-k="bar">
+        <button data-v="icons">仅图标</button>
+        <button data-v="labels">图标+文字</button>
+        <button data-v="selected">仅选中文字</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>底栏项目（首页不可关）</label>
+      <div class="dt-checks" id="tabChecks">
+        <label><input type="checkbox" data-tab="home" checked disabled> 首页</label>
+        <label><input type="checkbox" data-tab="courses" checked> 课程</label>
+        <label><input type="checkbox" data-tab="attendance" checked> 签到</label>
+        <label><input type="checkbox" data-tab="tasks" checked> 任务</label>
+        <label><input type="checkbox" data-tab="me"> 我的</label>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>全局状态</label>
+      <div class="seg" data-k="status">
+        <button data-v="normal">正常</button>
+        <button data-v="offline">离线</button>
+        <button data-v="session">登录失效</button>
+        <button data-v="service">服务受限</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>签到提交状态</label>
+      <div class="seg" data-k="confirm">
+        <button data-v="normal">待提交</button>
+        <button data-v="submitting">提交中</button>
+        <button data-v="unknown">结果未知</button>
+        <button data-v="failed">失败</button>
+      </div>
+    </div>
+
+    <div class="dt-group">
+      <label>直达页面</label>
+      <div class="seg" data-k="page">
+        <button data-v="home">首页</button>
+        <button data-v="courses">课程</button>
+        <button data-v="course-detail">课程详情</button>
+        <button data-v="attendance">签到</button>
+        <button data-v="confirm">签到确认</button>
+        <button data-v="tasks">任务</button>
+        <button data-v="messages">消息</button>
+        <button data-v="me">我的</button>
+        <button data-v="appearance">外观</button>
+        <button data-v="permissions">权限</button>
+        <button data-v="notifications">通知</button>
+        <button data-v="automation">自动化</button>
+        <button data-v="diagnostic">诊断</button>
+        <button data-v="backup">备份</button>
+        <button data-v="update">更新</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="device-wrap">
+    <div class="device" id="device">
+      <div class="app">
+        <nav class="rail" id="rail" aria-label="主导航">
+          <button class="tab" data-nav="home" aria-selected="true"><svg class="ico"><use href="#i-home"/></svg><span class="label">首页</span></button>
+          <button class="tab" data-nav="courses" aria-selected="false"><svg class="ico"><use href="#i-notes"/></svg><span class="label">课程</span></button>
+          <button class="tab" data-nav="attendance" aria-selected="false"><svg class="ico"><use href="#i-location"/></svg><span class="label">签到</span></button>
+          <button class="tab" data-nav="tasks" aria-selected="false"><svg class="ico"><use href="#i-tasks"/></svg><span class="label">任务</span></button>
+          <button class="tab" data-nav="me" aria-selected="false"><svg class="ico"><use href="#i-contacts"/></svg><span class="label">我的</span></button>
+          <button class="rail-toggle" id="railToggle" aria-label="展开侧栏"><svg class="ico sm"><use href="#i-chevron"/></svg></button>
+        </nav>
+
+        <div id="pages">
+          <!-- ============ HOME ============ -->
+          <section class="page active" data-page="home">
+            <header class="topbar large">
+              <div class="tb-row">
+                <h1 class="sr">首页</h1>
+                <div class="tb-actions" style="margin-left:auto">
+                  <button class="icon-btn" data-nav="messages" aria-label="消息">
+                    <svg class="ico"><use href="#i-messages"/></svg><span class="badge">3</span>
+                  </button>
+                  <button class="icon-btn" data-nav="me" aria-label="我的账号">
+                    <svg class="ico"><use href="#i-contacts"/></svg><span class="badge" data-role="meBadge">1</span>
+                  </button>
+                </div>
+              </div>
+              <div class="large-title">首页</div>
+            </header>
+            <div class="scroll cols">
+              <div class="col">
+                <div class="status-strip offline" data-status="offline">
+                  <svg class="ico sm"><use href="#i-wifioff"/></svg><span class="grow">当前离线，显示的是缓存数据</span>
+                </div>
+                <div class="status-strip session" data-status="session">
+                  <svg class="ico sm"><use href="#i-warn"/></svg><span class="grow">账号「张三」登录已失效，其他账号正常</span>
+                </div>
+                <div class="status-strip service" data-status="service">
+                  <svg class="ico sm"><use href="#i-info"/></svg><span class="grow">后台监控受限，系统限制了后台运行</span>
+                </div>
+
+                <button class="group" data-sheet="accounts">
+                  <div class="row">
+                    <div class="hero-ico"><svg class="ico sm"><use href="#i-contacts"/></svg></div>
+                    <div class="grow">
+                      <div class="title">张三 · 示例大学</div>
+                      <div class="sub">当前账号 · 上次同步 10:24</div>
+                    </div>
+                    <svg class="ico sm chev"><use href="#i-chevron"/></svg>
+                  </div>
+                </button>
+
+                <div class="card primary urgent">
+                  <div class="hero-row">
+                    <div class="hero-ico" style="background:rgba(255,255,255,.5)"><svg class="ico"><use href="#i-location"/></svg></div>
+                    <div class="grow">
+                      <div class="text-2">签到 · 高等数学</div>
+                      <div class="title-3">第 8 周课堂签到</div>
+                    </div>
+                    <span class="pill error">剩余 02:41</span>
+                  </div>
+                  <div class="big-count" style="margin:10px 0 2px">02:41</div>
+                  <div class="text-2">由账号「张三」收到，其他账号未收到该事件</div>
+                  <div style="margin-top:12px"><button class="btn" data-nav="confirm">去确认</button></div>
+                </div>
+
+                <div class="card">
+                  <div class="hero-row">
+                    <div class="hero-ico"><svg class="ico"><use href="#i-play"/></svg></div>
+                    <div class="grow">
+                      <div class="title-4">线性代数 · 第 3 章视频</div>
+                      <div class="sub">运行中 · 已用 12 分钟</div>
+                    </div>
+                    <span class="pill primary">1x</span>
+                  </div>
+                  <div class="progress" style="margin:12px 0"><i style="width:46%"></i></div>
+                  <div class="row-actions">
+                    <button class="btn ghost sm">暂停</button>
+                    <button class="btn ghost sm">停止</button>
+                    <button class="btn ghost sm" data-nav="tasks">查看队列</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col">
+                <div class="section-title">近期截止</div>
+                <div class="group">
+                  <button class="row">
+                    <svg class="ico sm"><use href="#i-doc"/></svg>
+                    <div class="grow"><div class="title">第三章作业</div><div class="sub">高等数学 · 剩余 23 小时</div></div>
+                    <svg class="ico sm chev"><use href="#i-chevron"/></svg>
+                  </button>
+                  <button class="row">
+                    <svg class="ico sm"><use href="#i-doc"/></svg>
+                    <div class="grow"><div class="title">期中考试</div><div class="sub">线性代数 · 剩余 2 天</div></div>
+                    <svg class="ico sm chev"><use href="#i-chevron"/></svg>
+                  </button>
+                  <button class="row">
+                    <svg class="ico sm"><use href="#i-doc"/></svg>
+                    <div class="grow"><div class="title">实验报告 4</div><div class="sub">大学物理 · 剩余 3 天</div></div>
+                    <svg class="ico sm chev"><use href="#i-chevron"/></svg>
+                  </button>
+                </div>
+
+                <div class="stat-grid">
+                  <div class="card"><div class="text-3">本周学习</div><div class="big-num">3.5h</div></div>
+                  <div class="card"><div class="text-3">签到成功</div><div class="big-num">12/13</div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ COURSES ============ -->
+          <section class="page" data-page="courses">
+            <header class="topbar">
+              <div class="tb-row">
+                <h1>课程</h1>
+                <div class="tb-actions">
+                  <button class="icon-btn" data-nav="messages" aria-label="消息"><svg class="ico"><use href="#i-messages"/></svg><span class="badge">3</span></button>
+                  <button class="icon-btn" data-nav="me" aria-label="我的"><svg class="ico"><use href="#i-contacts"/></svg></button>
+                  <button class="icon-btn" aria-label="搜索"><svg class="ico"><use href="#i-search"/></svg></button>
+                </div>
+              </div>
+            </header>
+            <div class="scroll" style="padding-top:4px">
+              <input class="field" placeholder="搜索课程、教师" aria-label="搜索课程">
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-notes"/></svg></div>
+                  <div class="grow"><div class="title-4">高等数学</div><div class="sub">李老师 · 32 个任务点</div></div>
+                  <span class="pill warn">2 待办</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:62%"></i></div>
+              </button>
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-play"/></svg></div>
+                  <div class="grow"><div class="title-4">线性代数</div><div class="sub">王老师 · 18 个任务点</div></div>
+                  <span class="pill">进行中</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:38%"></i></div>
+              </button>
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-doc"/></svg></div>
+                  <div class="grow"><div class="title-4">大学物理</div><div class="sub">赵老师 · 21 个任务点</div></div>
+                  <span class="pill success">已完成</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:100%"></i></div>
+              </button>
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-notes"/></svg></div>
+                  <div class="grow"><div class="title-4">离散数学</div><div class="sub">陈老师 · 16 个任务点</div></div>
+                  <span class="pill">进行中</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:24%"></i></div>
+              </button>
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-doc"/></svg></div>
+                  <div class="grow"><div class="title-4">大学英语</div><div class="sub">刘老师 · 12 个任务点</div></div>
+                  <span class="pill success">已完成</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:100%"></i></div>
+              </button>
+              <button class="card" data-nav="course-detail" style="text-align:left">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-notes"/></svg></div>
+                  <div class="grow"><div class="title-4">体育</div><div class="sub">孙老师 · 8 个任务点</div></div>
+                  <span class="pill">未开始</span>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:0%"></i></div>
+              </button>
+              <div class="text-3" style="text-align:center;padding:8px">缓存于 10:24 · 可能已过期</div>
+            </div>
+          </section>
+
+          <!-- ============ COURSE DETAIL ============ -->
+          <section class="page" data-page="course-detail">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>高等数学</h1>
+                <div class="tb-actions">
+                  <button class="icon-btn" aria-label="打开官方页面"><svg class="ico"><use href="#i-upload"/></svg></button>
+                </div>
+              </div>
+            </header>
+            <div class="tabs" role="tablist" data-tabs="course">
+              <button class="tab-btn" role="tab" aria-selected="true" data-tab-panel="tasks">任务点</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="materials">资料</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="homework">作业</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="exams">考试</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="grades">成绩</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="discuss">讨论</button>
+            </div>
+            <div class="scroll">
+              <div class="card">
+                <div class="hero-row">
+                  <div class="grow"><div class="text-2">总进度</div><div class="big-num">62%</div></div>
+                  <div class="grow"><div class="text-2">任务点</div><div class="title-3">20 / 32</div></div>
+                  <div class="grow"><div class="text-2">最近截止</div><div class="title-4">23 小时</div></div>
+                </div>
+                <div class="progress" style="margin-top:12px"><i style="width:62%"></i></div>
+              </div>
+
+              <div data-panel="tasks">
+                <div class="group">
+                  <button class="row"><svg class="ico sm"><use href="#i-play"/></svg><div class="grow"><div class="title">第 1 章 函数与极限</div><div class="sub">视频 · 12:30 / 18:00</div></div><span class="pill success">已完成</span></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-play"/></svg><div class="grow"><div class="title">第 2 章 导数</div><div class="sub">视频 · 5:20 / 22:00</div></div><span class="pill">进行中</span></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">第 3 章 阅读</div><div class="sub">阅读 · 未完成</div></div><span class="pill">未开始</span></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-tasks"/></svg><div class="grow"><div class="title">单元测验</div><div class="sub">测验</div></div><span class="pill error">首版不支持</span></button>
+                </div>
+              </div>
+              <div data-panel="materials" hidden>
+                <div class="group">
+                  <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">第 3 章讲义.pdf</div><div class="sub">2.4 MB</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">习题答案.docx</div><div class="sub">480 KB</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                </div>
+              </div>
+              <div data-panel="homework" hidden>
+                <div class="group">
+                  <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">第三章作业</div><div class="sub">截止 10-23 23:59 · 未提交</div></div><span class="pill warn">23h</span></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">第二章作业</div><div class="sub">已提交 · 10-16</div></div><span class="pill success">已提交</span></button>
+                </div>
+              </div>
+              <div data-panel="exams" hidden>
+                <div class="group">
+                  <button class="row"><svg class="ico sm"><use href="#i-tasks"/></svg><div class="grow"><div class="title">期中考试</div><div class="sub">10-25 14:00 · 120 分钟</div></div><span class="pill warn">2 天</span></button>
+                </div>
+              </div>
+              <div data-panel="grades" hidden>
+                <div class="card">
+                  <div class="row" style="min-height:44px;padding:8px 0"><div class="grow title">平时成绩</div><div>92</div></div>
+                  <div class="row" style="min-height:44px;padding:8px 0"><div class="grow title">期中</div><div>—</div></div>
+                  <div class="row" style="min-height:44px;padding:8px 0"><div class="grow title">期末</div><div>—</div></div>
+                </div>
+              </div>
+              <div data-panel="discuss" hidden>
+                <div class="group">
+                  <button class="row"><svg class="ico sm"><use href="#i-messages"/></svg><div class="grow"><div class="title">第三章习题第 5 题怎么做？</div><div class="sub">李同学 · 12 回复</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                </div>
+              </div>
+              <div class="text-3" style="text-align:center">所有写操作请使用“打开官方页面”</div>
+            </div>
+          </section>
+
+          <!-- ============ ATTENDANCE ============ -->
+          <section class="page" data-page="attendance">
+            <header class="topbar">
+              <div class="tb-row">
+                <h1>签到</h1>
+                <div class="tb-actions">
+                  <button class="icon-btn" data-nav="messages" aria-label="消息"><svg class="ico"><use href="#i-messages"/></svg><span class="badge">3</span></button>
+                  <button class="icon-btn" data-nav="me" aria-label="我的"><svg class="ico"><use href="#i-contacts"/></svg></button>
+                </div>
+              </div>
+            </header>
+            <div class="tabs" role="tablist" data-tabs="attendance">
+              <button class="tab-btn" role="tab" aria-selected="true" data-tab-panel="pending">待处理 · 2</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="history">历史</button>
+            </div>
+            <div class="scroll">
+              <div data-panel="pending">
+                <button class="card" data-nav="confirm" style="text-align:left;background:var(--primary-container)">
+                  <div class="hero-row">
+                    <div class="hero-ico" style="background:rgba(255,255,255,.5)"><svg class="ico"><use href="#i-location"/></svg></div>
+                    <div class="grow"><div class="title-4">第 8 周课堂签到</div><div class="sub">高等数学 · 剩余 02:41</div></div>
+                    <span class="pill primary">张三</span>
+                  </div>
+                  <div style="margin-top:12px"><span class="btn sm">去确认</span></div>
+                </button>
+                <div class="card">
+                  <div class="hero-row">
+                    <div class="hero-ico"><svg class="ico"><use href="#i-qr"/></svg></div>
+                    <div class="grow"><div class="title-4">实验课扫码签到</div><div class="sub">大学物理 · 剩余 09:12</div></div>
+                    <span class="pill">李四</span>
+                  </div>
+                  <div style="margin-top:12px"><button class="btn ghost sm" data-nav="confirm">查看状态</button></div>
+                </div>
+              </div>
+              <div data-panel="history" hidden>
+                <div class="section-title">今天</div>
+                <div class="group">
+                  <div class="row"><svg class="ico sm"><use href="#i-check"/></svg><div class="grow"><div class="title">第 7 周课堂签到</div><div class="sub">高等数学 · 08:02 · 张三</div></div><span class="pill success">成功</span></div>
+                  <div class="row"><svg class="ico sm"><use href="#i-clock"/></svg><div class="grow"><div class="title">早课签到</div><div class="sub">线性代数 · 07:55 · 张三</div></div><span class="pill">过期</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ CONFIRM ============ -->
+          <section class="page confirm-page" data-page="confirm">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>确认签到</h1>
+              </div>
+            </header>
+            <div class="confirm-scroll">
+              <div class="card">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-location"/></svg></div>
+                  <div class="grow"><div class="title-4">第 8 周课堂签到</div><div class="sub">高等数学 · 位置签到</div></div>
+                  <span class="pill error">02:41</span>
+                </div>
+                <div class="card error" style="margin-top:12px;padding:12px">
+                  <div class="text-2" style="color:var(--error)">该事件由账号「张三」收到；其他账号未收到，不能提交。</div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="text-2" style="margin-bottom:8px">签到类型</div>
+                <select class="field" id="payloadType" aria-label="签到类型">
+                  <option value="location">位置签到</option>
+                  <option value="normal">普通签到</option>
+                  <option value="code">签到码</option>
+                  <option value="photo">拍照签到</option>
+                  <option value="pattern">手势签到</option>
+                  <option value="qr">二维码签到</option>
+                  <option value="signout">签退</option>
+                </select>
+
+                <div class="payload active" data-payload="location" style="margin-top:12px">
+                  <div class="map-box"><div class="map-pin"></div></div>
+                  <div class="row" style="padding:10px 0 0"><svg class="ico sm"><use href="#i-location"/></svg><div class="grow text-2">已定位 · 精度 12m</div><button class="btn ghost sm">重新定位</button></div>
+                </div>
+                <div class="payload" data-payload="normal" style="margin-top:12px">
+                  <div class="text-2">此签到无需额外信息，确认后提交。</div>
+                </div>
+                <div class="payload" data-payload="code" style="margin-top:12px">
+                  <input class="field" inputmode="numeric" placeholder="输入 4–6 位签到码">
+                </div>
+                <div class="payload" data-payload="photo" style="margin-top:12px">
+                  <div class="camera-box"><svg class="ico lg"><use href="#i-camera"/></svg><span>CameraX 实时预览</span></div>
+                  <div class="row" style="padding:10px 0 0"><button class="btn ghost sm">重拍</button><span class="text-3">仅使用当前拍摄，不读取相册</span></div>
+                </div>
+                <div class="payload" data-payload="pattern" style="margin-top:12px">
+                  <div class="pattern" id="pattern">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="text-3" style="text-align:center">至少连接 4 个点 · 点击重置</div>
+                </div>
+                <div class="payload" data-payload="qr" style="margin-top:12px">
+                  <div class="qr-box"><svg class="ico lg"><use href="#i-qr"/></svg><span>对准二维码</span></div>
+                  <input class="field" style="margin-top:8px" placeholder="或手动输入二维码载荷">
+                </div>
+                <div class="payload" data-payload="signout" style="margin-top:12px">
+                  <div class="text-2">确认签退，提交后不可撤销。</div>
+                </div>
+              </div>
+
+              <div class="card result-card" data-result="submitting">
+                <div class="row" style="padding:0"><div class="grow"><div class="title">提交中，请勿退出</div><div class="sub">已写入本地状态，等待上游响应</div></div><div class="spinner"></div></div>
+              </div>
+              <div class="card error result-card" data-result="unknown">
+                <div class="title-4">提交结果未知</div>
+                <div class="text-2" style="margin-top:6px">网络超时，无法确定是否签到成功。请勿重复提交，先重新查询上游状态。</div>
+              </div>
+              <div class="card error result-card" data-result="failed">
+                <div class="title-4">提交失败</div>
+                <div class="text-2" style="margin-top:6px">上游返回：签到已结束。未产生签到记录。</div>
+              </div>
+            </div>
+            <div class="confirm-bar">
+              <button class="btn block" id="submitBtn">确认提交</button>
+            </div>
+          </section>
+
+          <!-- ============ TASKS ============ -->
+          <section class="page" data-page="tasks">
+            <header class="topbar">
+              <div class="tb-row">
+                <h1>任务</h1>
+                <div class="tb-actions">
+                  <button class="icon-btn" data-nav="messages" aria-label="消息"><svg class="ico"><use href="#i-messages"/></svg><span class="badge">3</span></button>
+                  <button class="icon-btn" data-nav="me" aria-label="我的"><svg class="ico"><use href="#i-contacts"/></svg></button>
+                  <button class="icon-btn" aria-label="策略"><svg class="ico"><use href="#i-settings"/></svg></button>
+                </div>
+              </div>
+            </header>
+            <div class="tabs" role="tablist" data-tabs="tasks">
+              <button class="tab-btn" role="tab" aria-selected="true" data-tab-panel="running">运行中</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="queue">队列</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="taskhistory">历史</button>
+            </div>
+            <div class="scroll">
+              <div data-panel="running">
+                <div class="card">
+                  <div class="hero-row">
+                    <div class="hero-ico"><svg class="ico"><use href="#i-play"/></svg></div>
+                    <div class="grow"><div class="title-4">线性代数 · 第 3 章视频</div><div class="sub">运行中 · 12:24 / 22:00</div></div>
+                    <span class="pill primary">1x</span>
+                  </div>
+                  <div class="progress" style="margin:14px 0"><i style="width:56%"></i></div>
+                  <div class="row-actions">
+                    <button class="btn ghost sm">暂停</button>
+                    <button class="btn ghost sm">停止</button>
+                  </div>
+                </div>
+                <div class="card warn">
+                  <div class="title-4">等待人工处理</div>
+                  <div class="text-2" style="margin-top:4px">上游要求验证码，已暂停且不会自动重试。</div>
+                  <button class="btn ghost sm" style="margin-top:10px">打开官方页面</button>
+                </div>
+              </div>
+              <div data-panel="queue" hidden>
+                <div class="group">
+                  <div class="row"><svg class="ico sm"><use href="#i-tasks"/></svg><div class="grow"><div class="title">1 · 线性代数</div><div class="sub">4 个任务点 · 预计 32 分钟</div></div><span class="text-3">拖动</span></div>
+                  <div class="row"><svg class="ico sm"><use href="#i-tasks"/></svg><div class="grow"><div class="title">2 · 高等数学</div><div class="sub">3 个任务点 · 预计 24 分钟</div></div><span class="text-3">拖动</span></div>
+                  <div class="row"><svg class="ico sm"><use href="#i-tasks"/></svg><div class="grow"><div class="title">3 · 大学物理</div><div class="sub">2 个任务点 · 预计 18 分钟</div></div><span class="text-3">拖动</span></div>
+                </div>
+              </div>
+              <div data-panel="taskhistory" hidden>
+                <div class="section-title">10-21</div>
+                <div class="group">
+                  <div class="row"><svg class="ico sm"><use href="#i-check"/></svg><div class="grow"><div class="title">线性代数 · 第 2 章视频</div><div class="sub">完成 · 用时 21 分钟</div></div><span class="pill success">已完成</span></div>
+                  <div class="row"><svg class="ico sm"><use href="#i-warn"/></svg><div class="grow"><div class="title">高等数学 · 第 3 章阅读</div><div class="sub">失败 · 页面结构变化</div></div><span class="pill error">失败</span></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ MESSAGES ============ -->
+          <section class="page" data-page="messages">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>消息</h1>
+                <div class="tb-actions"><button class="btn ghost sm">全部已读</button></div>
+              </div>
+            </header>
+            <div class="tabs" role="tablist" data-tabs="messages">
+              <button class="tab-btn" role="tab" aria-selected="true" data-tab-panel="allmsg">全部</button>
+              <button class="tab-btn" role="tab" aria-selected="false" data-tab-panel="unread">未读</button>
+            </div>
+            <div class="scroll">
+              <div data-panel="allmsg">
+                <div class="group">
+                  <button class="row" data-nav="confirm"><svg class="ico sm"><use href="#i-location"/></svg><div class="grow"><div class="title">发现新的签到</div><div class="sub">高等数学 · 刚刚</div></div><span class="badge" style="position:static">1</span></button>
+                  <button class="row" data-nav="course-detail"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">作业 23 小时后截止</div><div class="sub">第三章作业 · 10:24</div></div><span class="badge" style="position:static">1</span></button>
+                  <button class="row" data-nav="tasks"><svg class="ico sm"><use href="#i-warn"/></svg><div class="grow"><div class="title">学习任务已暂停</div><div class="sub">需要验证码 · 09:58</div></div><span class="badge" style="position:static">1</span></button>
+                  <button class="row"><svg class="ico sm"><use href="#i-info"/></svg><div class="grow"><div class="title">后台服务受限</div><div class="sub">系统限制了后台运行 · 昨天</div></div></button>
+                </div>
+              </div>
+              <div data-panel="unread" hidden>
+                <div class="group">
+                  <button class="row" data-nav="confirm"><svg class="ico sm"><use href="#i-location"/></svg><div class="grow"><div class="title">发现新的签到</div><div class="sub">高等数学 · 刚刚</div></div><span class="badge" style="position:static">1</span></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ ME ============ -->
+          <section class="page" data-page="me">
+            <header class="topbar">
+              <div class="tb-row">
+                <h1>我的</h1>
+                <div class="tb-actions">
+                  <button class="icon-btn" data-nav="messages" aria-label="消息"><svg class="ico"><use href="#i-messages"/></svg><span class="badge">3</span></button>
+                </div>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="card">
+                <div class="hero-row">
+                  <div class="hero-ico"><svg class="ico"><use href="#i-contacts"/></svg></div>
+                  <div class="grow"><div class="title-4">张三</div><div class="sub">示例大学 · 当前账号</div></div>
+                  <span class="pill success">正常</span>
+                </div>
+                <div class="row-actions" style="margin-top:12px">
+                  <button class="btn ghost sm" data-sheet="accounts">切换账号</button>
+                  <button class="btn ghost sm">管理账号</button>
+                </div>
+              </div>
+
+              <div class="section-title">外观</div>
+              <div class="group">
+                <button class="row" data-nav="appearance"><svg class="ico sm"><use href="#i-settings"/></svg><div class="grow"><div class="title">底栏与外观</div><div class="sub">项目、样式、玻璃、主题色</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                <button class="row" data-nav="notifications"><svg class="ico sm"><use href="#i-bell"/></svg><div class="grow"><div class="title">通知</div><div class="sub">五个渠道、免打扰</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+              </div>
+
+              <div class="section-title">自动化</div>
+              <div class="group">
+                <button class="row" data-nav="automation"><svg class="ico sm"><use href="#i-play"/></svg><div class="grow"><div class="title">签到与学习</div><div class="sub">监控、策略、精确提醒</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                <button class="row" data-nav="permissions"><svg class="ico sm"><use href="#i-shield"/></svg><div class="grow"><div class="title">权限与后台</div><div class="sub">通知、相机、定位、电池</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+              </div>
+
+              <div class="section-title">数据</div>
+              <div class="group">
+                <button class="row" data-nav="backup"><svg class="ico sm"><use href="#i-lock"/></svg><div class="grow"><div class="title">备份与恢复</div><div class="sub">加密备份，不含登录状态</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                <button class="row" data-nav="diagnostic"><svg class="ico sm"><use href="#i-info"/></svg><div class="grow"><div class="title">诊断</div><div class="sub">服务、协议健康、导出</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+              </div>
+
+              <div class="section-title">关于</div>
+              <div class="group">
+                <button class="row" data-nav="update"><svg class="ico sm"><use href="#i-download"/></svg><div class="grow"><div class="title">检查更新</div><div class="sub">当前 1.0.0</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                <div class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">开源许可</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ APPEARANCE ============ -->
+          <section class="page" data-page="appearance">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>底栏与外观</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="section-title">主题色</div>
+              <div class="card">
+                <div class="palette" role="listbox" aria-label="主题色">
+                  <button class="swatch blue" aria-selected="true" aria-label="蓝"></button>
+                  <button class="swatch cyan" aria-label="青"></button>
+                  <button class="swatch green" aria-label="绿"></button>
+                  <button class="swatch orange" aria-label="橙"></button>
+                  <button class="swatch purple" aria-label="紫"></button>
+                  <button class="swatch rose" aria-label="玫红"></button>
+                  <button class="swatch red" aria-label="红"></button>
+                  <button class="swatch brown" aria-label="棕"></button>
+                </div>
+                <div class="text-3" style="margin-top:10px">按所选颜色生成整套亮/暗配色</div>
+              </div>
+
+              <div class="section-title">明暗</div>
+              <div class="group">
+                <button class="row" data-radio="theme" data-v="system"><div class="grow"><div class="title">跟随系统</div></div><span class="radio" aria-checked="true"></span></button>
+                <button class="row" data-radio="theme" data-v="light"><div class="grow"><div class="title">亮色</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="theme" data-v="dark"><div class="grow"><div class="title">暗色</div></div><span class="radio"></span></button>
+              </div>
+
+              <div class="section-title">底栏项目</div>
+              <div class="group" id="barItems">
+                <div class="row"><div class="grow"><div class="title">首页</div></div><span class="text-3">必须显示</span></div>
+                <button class="row" data-toggle-tab="courses"><div class="grow"><div class="title">课程</div></div><span class="switch" aria-checked="true"></span></button>
+                <button class="row" data-toggle-tab="attendance"><div class="grow"><div class="title">签到</div></div><span class="switch" aria-checked="true"></span></button>
+                <button class="row" data-toggle-tab="tasks"><div class="grow"><div class="title">任务</div></div><span class="switch" aria-checked="true"></span></button>
+                <button class="row" data-toggle-tab="me"><div class="grow"><div class="title">我的</div><div class="sub">关闭后仍可从顶栏头像进入</div></div><span class="switch"></span></button>
+              </div>
+
+              <div class="section-title">底栏样式</div>
+              <div class="group">
+                <button class="row" data-radio="bar" data-v="icons"><div class="grow"><div class="title">仅图标</div><div class="sub">悬浮胶囊</div></div><span class="radio" aria-checked="true"></span></button>
+                <button class="row" data-radio="bar" data-v="labels"><div class="grow"><div class="title">图标 + 文字</div><div class="sub">将改为贴底栏</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="bar" data-v="selected"><div class="grow"><div class="title">仅选中项文字</div><div class="sub">将改为贴底栏</div></div><span class="radio"></span></button>
+              </div>
+
+              <div class="section-title">玻璃强度</div>
+              <div class="group">
+                <button class="row" data-radio="glass" data-v="auto"><div class="grow"><div class="title">自动</div></div><span class="radio" aria-checked="true"></span></button>
+                <button class="row" data-radio="glass" data-v="33"><div class="grow"><div class="title">强烈</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="glass" data-v="32"><div class="grow"><div class="title">均衡</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="glass" data-v="29"><div class="grow"><div class="title">克制</div></div><span class="radio"></span></button>
+              </div>
+
+              <div class="section-title">动效</div>
+              <div class="group">
+                <button class="row" data-radio="motion" data-v="rich"><div class="grow"><div class="title">丰富</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="motion" data-v="balanced"><div class="grow"><div class="title">均衡</div></div><span class="radio" aria-checked="true"></span></button>
+                <button class="row" data-radio="motion" data-v="light"><div class="grow"><div class="title">轻量</div></div><span class="radio"></span></button>
+                <button class="row" data-radio="motion" data-v="off"><div class="grow"><div class="title">关闭</div></div><span class="radio"></span></button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ PERMISSIONS ============ -->
+          <section class="page" data-page="permissions">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>权限与后台</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="group">
+                <div class="row"><svg class="ico sm"><use href="#i-bell"/></svg><div class="grow"><div class="title">通知</div><div class="sub">已授予</div></div><button class="btn ghost sm">去设置</button></div>
+                <div class="row"><svg class="ico sm"><use href="#i-camera"/></svg><div class="grow"><div class="title">相机</div><div class="sub">已授予</div></div><button class="btn ghost sm">去设置</button></div>
+                <div class="row"><svg class="ico sm"><use href="#i-location"/></svg><div class="grow"><div class="title">定位</div><div class="sub">仅使用期间</div></div><button class="btn ghost sm">去设置</button></div>
+                <div class="row"><svg class="ico sm"><use href="#i-clock"/></svg><div class="grow"><div class="title">精确闹钟</div><div class="sub">已授权 · 精确提醒</div></div><button class="btn ghost sm">去设置</button></div>
+                <div class="row"><svg class="ico sm"><use href="#i-shield"/></svg><div class="grow"><div class="title">电池白名单</div><div class="sub">未加入 · 可能被系统清理</div></div><button class="btn ghost sm">去设置</button></div>
+                <div class="row"><svg class="ico sm"><use href="#i-refresh"/></svg><div class="grow"><div class="title">自启动</div><div class="sub">HyperOS 需手动开启</div></div><button class="btn ghost sm">去设置</button></div>
+              </div>
+              <div class="text-3">应用不会调用免优化授权弹窗，也不会申请无障碍、悬浮窗或后台位置。</div>
+            </div>
+          </section>
+
+          <!-- ============ NOTIFICATIONS ============ -->
+          <section class="page" data-page="notifications">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>通知</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="group">
+                <div class="row"><div class="grow"><div class="title">签到</div><div class="sub">发现事件与提交结果</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">截止日期</div><div class="sub">72 / 24 / 2 小时</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">学习任务</div><div class="sub">暂停、阻断、完成</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">后台服务</div><div class="sub">服务停止或被系统限制</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">登录失效</div><div class="sub">仅提醒对应账号</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+              </div>
+              <div class="group">
+                <div class="row"><div class="grow"><div class="title">免打扰</div><div class="sub">23:00 – 07:00</div></div><span class="switch" aria-checked="false" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">锁屏隐藏摘要</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+              </div>
+              <div class="text-3">关闭签到通知后，监控仍会运行，但不会提醒。</div>
+            </div>
+          </section>
+
+          <!-- ============ AUTOMATION ============ -->
+          <section class="page" data-page="automation">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>签到与学习</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="group">
+                <div class="row"><div class="grow"><div class="title">签到监控</div><div class="sub">前台服务 · 最多 5 个账号</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">仅在 Wi-Fi 下学习</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+                <div class="row"><div class="grow"><div class="title">完成后停止</div><div class="sub">队列为空时自动结束</div></div><span class="switch" aria-checked="true" data-switch></span></div>
+              </div>
+              <div class="section-title">电量下限</div>
+              <div class="card">
+                <div class="hero-row"><span class="text-2">20%</span><div class="progress grow"><i style="width:40%"></i></div><span class="text-2">50%</span></div>
+                <div class="text-3" style="margin-top:8px">低于下限时暂停学习，签到监控不停止</div>
+              </div>
+              <div class="section-title">每日时段</div>
+              <div class="group">
+                <div class="row"><div class="grow"><div class="title">开始</div></div><span class="text-2">08:00</span></div>
+                <div class="row"><div class="grow"><div class="title">结束</div></div><span class="text-2">23:00</span></div>
+                <div class="row"><div class="grow"><div class="title">精确提醒</div><div class="sub">已授权</div></div><span class="pill success">精确</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ DIAGNOSTIC ============ -->
+          <section class="page" data-page="diagnostic">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>诊断</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="card">
+                <div class="title-4">服务状态</div>
+                <div class="row" style="padding:10px 0 0"><div class="grow text-2">签到监控服务</div><span class="pill success">运行中</span></div>
+                <div class="row" style="padding:6px 0 0"><div class="grow text-2">学习服务</div><span class="pill">未启动</span></div>
+                <div class="row" style="padding:6px 0 0"><div class="grow text-2">IM 连接</div><span class="pill success">已连接</span></div>
+                <div class="row" style="padding:6px 0 0"><div class="grow text-2">轮询间隔</div><span class="text-2">20s / 60s</span></div>
+              </div>
+              <div class="card">
+                <div class="title-4">协议健康 · 24h</div>
+                <div class="row" style="padding:10px 0 0"><div class="grow text-2">成功率</div><span class="title-4">99.2%</span></div>
+                <div class="row" style="padding:6px 0 0"><div class="grow text-2">429 / 5xx</div><span class="text-2">3 / 1</span></div>
+              </div>
+              <div class="group">
+                <button class="row"><svg class="ico sm"><use href="#i-warn"/></svg><div class="grow"><div class="title">失败分类</div><div class="sub">网络 2 · 解析 1</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+                <button class="row"><svg class="ico sm"><use href="#i-doc"/></svg><div class="grow"><div class="title">操作历史</div><div class="sub">脱敏 · 保留 30 天</div></div><svg class="ico sm chev"><use href="#i-chevron"/></svg></button>
+              </div>
+              <button class="btn ghost block">导出诊断（加密）</button>
+            </div>
+          </section>
+
+          <!-- ============ BACKUP ============ -->
+          <section class="page" data-page="backup">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>备份与恢复</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="card warn">
+                <div class="title-4">备份不含登录状态</div>
+                <div class="text-2" style="margin-top:4px">恢复后需要重新登录账号。备份包含账号标识、设置、课程缓存、队列、历史与统计。</div>
+              </div>
+              <div class="section-title">创建备份</div>
+              <div class="card">
+                <input class="field" type="password" placeholder="设置备份密码">
+                <input class="field" type="password" placeholder="再次输入密码" style="margin-top:8px">
+                <button class="btn block" style="margin-top:12px">生成恢复码</button>
+              </div>
+              <div class="section-title">恢复</div>
+              <div class="card">
+                <div class="text-2">选择 .cpbak 文件后输入密码或恢复码，先预览再替换。</div>
+                <button class="btn ghost block" style="margin-top:12px">选择备份文件</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ UPDATE ============ -->
+          <section class="page" data-page="update">
+            <header class="topbar">
+              <div class="tb-row">
+                <button class="icon-btn" data-back aria-label="返回"><svg class="ico"><use href="#i-back"/></svg></button>
+                <h1>检查更新</h1>
+              </div>
+            </header>
+            <div class="scroll">
+              <div class="card">
+                <div class="row" style="padding:0"><div class="grow"><div class="title-4">当前版本</div><div class="sub">1.0.0 (100)</div></div><button class="btn ghost sm" id="checkUpdate">检查</button></div>
+              </div>
+              <div class="card" id="updateResult" hidden>
+                <div class="title-4">发现新版本 1.0.1</div>
+                <div class="text-2" style="margin:6px 0 10px">修复签到状态恢复问题。大小 18.4 MB。</div>
+                <div class="group">
+                  <div class="row" style="min-height:44px"><div class="grow text-2">SHA-256</div><span class="pill success">通过</span></div>
+                  <div class="row" style="min-height:44px"><div class="grow text-2">包名</div><span class="pill success">通过</span></div>
+                  <div class="row" style="min-height:44px"><div class="grow text-2">签名指纹</div><span class="pill success">通过</span></div>
+                </div>
+                <button class="btn block" style="margin-top:12px">安装</button>
+              </div>
+              <div class="text-3">仅在你点击时联网检查，不静默下载或安装。</div>
+            </div>
+          </section>
+        </div>
+
+        <nav class="tabbar glass mode-icons" id="tabbar" aria-label="主导航">
+          <button class="tab" data-nav="home" aria-selected="true"><svg class="ico"><use href="#i-home"/></svg><span class="label">首页</span></button>
+          <button class="tab" data-nav="courses" aria-selected="false"><svg class="ico"><use href="#i-notes"/></svg><span class="label">课程</span></button>
+          <button class="tab" data-nav="attendance" aria-selected="false"><svg class="ico"><use href="#i-location"/></svg><span class="label">签到</span></button>
+          <button class="tab" data-nav="tasks" aria-selected="false"><svg class="ico"><use href="#i-tasks"/></svg><span class="label">任务</span></button>
+          <button class="tab" data-nav="me" aria-selected="false"><svg class="ico"><use href="#i-contacts"/></svg><span class="label">我的</span></button>
+        </nav>
+
+        <button class="fab glass" id="fab" aria-label="操作">
+          <svg class="ico"><use href="#i-play"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="device-caption" id="caption">360dp · 亮色 · 玻璃 33+ · 仅图标</div>
+  </div>
+</div>
+
+<!-- account sheet -->
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-backdrop" data-close-sheet></div>
+  <div class="sheet-panel">
+    <div class="sheet-handle"></div>
+    <div class="title-4" style="padding:4px 16px 8px">切换账号</div>
+    <div class="group" style="margin:0 12px 12px">
+      <button class="row"><div class="hero-ico"><svg class="ico sm"><use href="#i-contacts"/></svg></div><div class="grow"><div class="title">张三</div><div class="sub">示例大学 · 当前</div></div><svg class="ico sm"><use href="#i-check"/></svg></button>
+      <button class="row"><div class="hero-ico"><svg class="ico sm"><use href="#i-contacts"/></svg></div><div class="grow"><div class="title">李四</div><div class="sub">示例大学 · 会话已过期</div></div><span class="pill error">需重登</span></button>
+      <button class="row"><svg class="ico sm"><use href="#i-add"/></svg><div class="grow"><div class="title">添加账号</div></div></button>
+    </div>
+    <div style="padding:0 16px 20px"><button class="btn ghost block" data-close-sheet>取消</button></div>
+  </div>
+</div>
+
+<script src="app.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">课栈</string>
+    <string name="unlock_app">解锁%1$s</string>
+    <string name="app_settings_unavailable">系统未提供此设置页，请在系统设置中找到%1$s。</string>
+</resources>
